@@ -1,0 +1,90 @@
+{
+  "name": "AIComing Portrait Asset to Video (2-Step /v1/assets -> /v1/videos)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-2",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "resource": "asset",
+        "operation": "uploadFromUrl",
+        "imageUrl": "https://example.com/character-portrait.jpg",
+        "assetName": "character_01",
+        "assetType": "image",
+        "waitForActive": true,
+        "pollIntervalSeconds": 3,
+        "maxWaitSeconds": 120
+      },
+      "id": "aicoming-asset-1",
+      "name": "AIComing · Upload Character Asset",
+      "type": "n8n-nodes-aicoming.aicoming",
+      "typeVersion": 1,
+      "position": [470, 300],
+      "credentials": {
+        "aicomingApi": {
+          "id": "replace-with-credential-id",
+          "name": "AIComing API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "generate",
+        "videoModel": "seedance-2.0",
+        "prompt": "@Image1 character smiles gently under golden sunset lighting on a coastal balcony",
+        "resolution": "720p",
+        "seconds": 5,
+        "imageUrls": "={{ $json.asset_url }}",
+        "waitForCompletion": true,
+        "pollIntervalSeconds": 4,
+        "maxWaitSeconds": 600,
+        "downloadBinary": true,
+        "binaryPropertyName": "data"
+      },
+      "id": "aicoming-video-2",
+      "name": "AIComing · Render Video from Asset",
+      "type": "n8n-nodes-aicoming.aicoming",
+      "typeVersion": 1,
+      "position": [740, 300],
+      "credentials": {
+        "aicomingApi": {
+          "id": "replace-with-credential-id",
+          "name": "AIComing API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "AIComing · Upload Character Asset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AIComing · Upload Character Asset": {
+      "main": [
+        [
+          {
+            "node": "AIComing · Render Video from Asset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

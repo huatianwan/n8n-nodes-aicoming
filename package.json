@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-aicoming",
+  "version": "0.1.0",
+  "description": "n8n community node for AIComing AI Token Marketplace: Kling 4.5, Seedance 2.5, Wan 4.0, Vidu Q4 video APIs (with /v1/assets upload & auto-polling), DeepSeek/Qwen/Kimi/Claude/GPT chat, image & audio generation.",
+  "keywords": [
+    "n8n-community-node-package",
+    "aicoming",
+    "kling",
+    "seedance",
+    "wan",
+    "deepseek",
+    "qwen",
+    "kimi",
+    "ai-video",
+    "openai-compatible"
+  ],
+  "license": "MIT",
+  "homepage": "https://aicoming.top/en/integrations/n8n",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huatianwan/n8n-nodes-aicoming.git"
+  },
+  "author": {
+    "name": "AIComing",
+    "email": "support@aicoming.top",
+    "url": "https://aicoming.top/en"
+  },
+  "main": "index.js",
+  "files": [
+    "dist",
+    "workflows",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/copy-icons.mjs",
+    "dev": "tsc --watch",
+    "test": "node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/AicomingApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Aicoming/Aicoming.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

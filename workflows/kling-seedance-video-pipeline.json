@@ -1,0 +1,56 @@
+{
+  "name": "AIComing Video Pipeline (Kling 4.5 / Seedance 2.5)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "generate",
+        "videoModel": "seedance-2.5",
+        "prompt": "Slow dolly-in shot of a sunlit ceramic studio, warm morning mist, realistic reflections, 24fps",
+        "resolution": "720p",
+        "seconds": 5,
+        "aspectRatio": "16:9",
+        "waitForCompletion": true,
+        "pollIntervalSeconds": 4,
+        "maxWaitSeconds": 600,
+        "downloadBinary": true,
+        "binaryPropertyName": "data"
+      },
+      "id": "aicoming-video-1",
+      "name": "AIComing · Generate Video",
+      "type": "n8n-nodes-aicoming.aicoming",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "credentials": {
+        "aicomingApi": {
+          "id": "replace-with-credential-id",
+          "name": "AIComing API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "AIComing · Generate Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
