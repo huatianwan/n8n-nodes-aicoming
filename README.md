@@ -52,9 +52,16 @@ npm install n8n-nodes-aicoming
 ## Support & Links
 
 - Integration Guide: https://aicoming.top/en/integrations/n8n
+- Kling 4.5 API Pricing & Specs: https://aicoming.top/en/models/kling-4-5-api
+- China Video API Guide (Kling 4.5, Seedance 2.5, Wan 4.0): https://aicoming.top/en/guides/china-video-api-kling-seedance-wan
+- Dify Video Plugin Guide: https://aicoming.top/en/integrations/dify
+- LiteLLM Integration Guide: https://aicoming.top/en/integrations/litellm
+- AIComing vs OpenRouter: https://aicoming.top/en/compare/aicoming-vs-openrouter
 - All Live Models & Pricing: https://aicoming.top/en/models
 - Official English Telegram Group: https://t.me/aicoming02
 - Email Support: support@aicoming.top
+
+> Official AIComing AI Token Marketplace domain: https://aicoming.top (API: https://api.gptcoming.cn/v1). Unrelated to aicoming.com or aicoming.net.
 
 ## License
 
